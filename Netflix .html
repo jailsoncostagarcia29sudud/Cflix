@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Netflix</title>
+
+<style>
+
+body{
+  margin:0;
+  background:black;
+  font-family:Arial;
+  color:white;
+}
+
+/* ESCONDE AS TELAS */
+
+.tela{
+  display:none;
+}
+
+/* MOSTRA A TELA */
+
+.show{
+  display:block;
+}
+
+/* ENTRADA */
+
+#entrada{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+#entrada h1{
+  color:#e50914;
+  font-size:65px;
+  margin:0;
+}
+
+#entrada p{
+  color:#999;
+  margin-top:10px;
+  margin-bottom:40px;
+  font-size:20px;
+}
+
+#entrada button{
+  background:#e50914;
+  color:white;
+  border:none;
+  padding:15px 40px;
+  border-radius:8px;
+  font-size:20px;
+}
+
+/* CATÁLOGO */
+
+.topo{
+  padding:20px 15px;
+}
+
+.logo{
+  color:#e50914;
+  font-size:38px;
+  font-weight:bold;
+}
+
+.categoria{
+  padding-left:15px;
+}
+
+.categoria h2{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+/* LISTA DE FILMES */
+
+.lista{
+  display:flex;
+  overflow-x:auto;
+  gap:12px;
+  padding-bottom:90px;
+  padding-right:15px;
+}
+
+.lista::-webkit-scrollbar{
+  display:none;
+}
+
+/* FILMES */
+
+.filme{
+  min-width:140px;
+}
+
+.filme img{
+  width:140px;
+  height:200px;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.filme p{
+  font-size:11px;
+  margin-top:8px;
+
+
+
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+
+
+/* MENU */
+
+.menu{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#111;
+  display:flex;
+  justify-content:space-around;
+  padding:15px 0;
+  border-top:1px solid #222;
+}
+
+.menu div{
+  font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA DE ENTRADA -->
+
+<div id="entrada" class="show">
+
+  <h1>NETFLIX</h1>
+
+  <p>Entre para começar</p>
+
+  <button onclick="entrar()">
+    Entrar
+  </button>
+
+</div>
+
+<!-- CATÁLOGO -->
+
+<div id="catalogo" class="tela">
+
+  <div class="topo">
+    <div class="logo">NETFLIX</div>
+  </div>
+
+  <div class="categoria">
+
+    <h2>Meu catálogo</h2>
+
+    <div class="lista">
+
+      <!-- FILME -->
+<div class="filme"onclick="window.location.href='https://server-1.cnvods.com/m/Cruzeiro%20das%20Loucas_2003_tt0285462.mp4?cnvs_token=WlRSak1HRTROMlUzWVdSbFl6WTFaTlFZdXFZRVVmSk1JRU55OWxwaU1iQ1lidGQzcUUzcHd3VnNrMkVWaGQ4K1JLeWloUmVCWlZMNC9LYXk5NEI4Ykl0ckUvSUZZTndVa3BtbnNadHFCUWFkbTZ1ckZrcTlOOFp5REVVcFlxU21ZMHgvbC9JLzgydm5WalU4YUZ0MEh0SzZUMzZEWXZtS1R0aGhJaE5WMGRNPQ=='">
+        <img src="https://image.tmdb.org/t/p/original/h0maYaV3gxbpCZh1qyZM03iY7ta.jpg">
+        <p>Cruzeiro das Loucas</p>
+      </div>
+
+      <!-- FILME -->
+
+      <div class="filme"onclick="window.location.href='https://server-1.cnvods.com/m/Velozes%20&%20Furiosos_2001_tt0232500.mp4?cnvs_token=T1dZMk9XUTVOalF6TnpsaU9XVXdNdUtRc3BMQmNtNGtCRFlteCtsbTJXRHRiYVZDL0pyeERlUlBUQ0NLVFE3VWlLdWZxMmlCeW5lVEZNMVdkWkRYTzVQaWZiL0tqd1FBYmY5VTVEWmc2b0JYaDZjblZZeEdGUzdFb2IzdU45RDRMankzcTUzZGZzeGRjUjJSZUhKQTFUUVZRS3ZiZHlvRWFpRVMyNk5uTmJvPQ=='">
+        <img src="https://image.tmdb.org/t/p/original/ebcqozaemsTQ7SS5nfvII3dDfJU.jpg">
+        <p>Velozes e Furiosos</p>
+      </div>
+
+      <!-- FILME -->
+
+      <div class="filme"onclick="window.location.href='https://server-1.cnvods.com/m/Piratas%20do%20Caribe:%20A%20Maldição%20do%20Pérola%20Negra_2003_tt0325980.mp4?cnvs_token=T1dJek1UVmtaV1F4WldZMk56WmhPRkZCRnkwbUZMd0dJaFNhVGtHVTYyMzFWNlBLYUc0UjFSZmxVdVpyVXl4SjlBaTJhYWJBYWNYWFc1VVJVaHg1YjFyT3paNCtteWxhRWM5QVhjdGxMZ2duK0ROaUp2SGwwVWxLQlRscHlRek1lM0I3UWFrVXBuaWlEbDVvdUpKT0ViVTNQWWt3TlVSdFk4bWlRdWt5WUYrS3dCOE1rTXYxNkthamQ2T2p0ZVUzUEprVkhhdXhVRllDRjdpclAwelVtYzFBeUdXaTkwbEZTUjRnSGdhamorbz0='">
+        <img src="https://image.tmdb.org/t/p/original/9Xcg7Ar4ketv4rl8yeK32yp9zQA.jpg">
+        <p>Piratas do Caribe:A maldição do pérola negra</p>
+      </div>
+
+
+      <!-- FILME -->
+
+      <div class="filme"onclick="window.location.href='http://vods.micine.app/movie/655477.mp4?token=80a7f9a083726bab384676a3d31c49ed9d0879b4ce9d81d26761f5beeb84e959&expires=1780248028'">
+        <img src="https://image.tmdb.org/t/p/original/yFJVHW2Q7ofpS0IJFPKBoonAbMe.jpg">
+        <p>Premonição</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MENU -->
+
+  <div class="menu">
+    <div> Início</div>
+    <div> Filmes</div>
+    <div> series</div>
+    <div> Bombando</div>
+  </div>
+
+</div>
+
+<script>
+
+/* BOTÃO ENTRAR */
+
+function entrar(){
+
+  document.getElementById("entrada").style.display = "none";
+
+  document.getElementById("catalogo").style.display = "block";
+
+}
+
+/* ASSISTIR */
+
+function assistir(){
+
+  window.location.href =
+  "https://server-1.cnvods.com/m/Cruzeiro%20das%20Loucas_2003_tt0285462.mp4".mp4;
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+	
